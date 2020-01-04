@@ -8,3 +8,5 @@
 * images&icon
 * folder **pages**
 * **important**: metro default settings
+
+![folders and files](https://github.com/daertious/react_native_naruto_wallpapers/blob/master/images/7.jpg)
