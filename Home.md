@@ -7,3 +7,4 @@
 * package.json
 * images&icon
 * folder **pages**
+* **important**: metro default settings
