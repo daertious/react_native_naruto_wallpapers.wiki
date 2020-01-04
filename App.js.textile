@@ -1,0 +1,490 @@
+<pre><code>//This is an example code for NavigationDrawer//
+import React, { Component } from 'react';
+//import react in our code.
+import { View, Image, TouchableOpacity } from 'react-native';
+// import all basic components
+ 
+//For React Navigation 3+
+//import {
+//  createStackNavigator,
+//  createDrawerNavigator,
+//  createAppContainer,
+//} from 'react-navigation';
+ 
+//For React Navigation 4+
+import {createAppContainer} from 'react-navigation';
+import {createDrawerNavigator} from 'react-navigation-drawer';
+import {createStackNavigator} from 'react-navigation-stack';
+import Welcome from './pages/Welcome';
+import Naruto from './pages/Naruto';
+import Sasuke from './pages/Sasuke';
+import Sakura from './pages/Sakura';
+import Kakashi from './pages/Kakashi';
+import Kiba from './pages/Kiba';
+import Shino from './pages/Shino';
+import Hinata from './pages/Hinata';
+import Kurenai from './pages/Kurenai';
+import Shikamaru from './pages/Shikamaru';
+import Choji from './pages/Choji';
+import Ino from './pages/Ino';
+import Asuma from './pages/Asuma';
+import Lee from './pages/Lee';
+import Neji from './pages/Neji';
+import Tenten from './pages/Tenten';
+import MightGuy from './pages/Might Guy';
+import Gaara from './pages/Gaara';
+import Kankuro from './pages/Kankuro';
+import Temari from './pages/Temari';
+class NavigationDrawerStructure extends Component {
+  //Structure for the navigatin Drawer
+  toggleDrawer = () => {
+    //Props to open/close the drawer
+    this.props.navigationProps.toggleDrawer();
+  };
+  render() {
+    return (
+      <View style={{ flexDirection: 'row' }}>
+        <TouchableOpacity onPress={this.toggleDrawer.bind(this)}>
+          {/*Donute Button Image */}
+          <Image
+            source={require('./image/drawer.png')}
+            style={{ width: 40, height: 40, marginLeft: 15 }}
+          />
+        </TouchableOpacity>
+      </View>
+    );
+  }
+}
+ 
+const FirstActivity_StackNavigator = createStackNavigator({
+  //All the screen from the Screen1 will be indexed here
+  First: {
+    screen: Welcome,
+    navigationOptions: ({ navigation }) => ({
+      title: 'Naruto Wallpapers Plus',
+      headerLeft: <NavigationDrawerStructure navigationProps={navigation} />,
+      headerStyle: {
+        backgroundColor: '#9C9C9C',
+      },
+      headerTintColor: '#fff',
+    }),
+  },
+});
+ 
+const Naruto_StackNavigator = createStackNavigator({
+  //All the screen from the Screen2 will be indexed here
+  Second: {
+    screen: Naruto,
+    navigationOptions: ({ navigation }) => ({
+      title: 'Naruto',
+      headerLeft: <NavigationDrawerStructure navigationProps={navigation} />,
+      headerStyle: {
+        backgroundColor: '#E59E63',
+      },
+      headerTintColor: '#fff',
+    }),
+  },
+});
+ 
+const Sasuke_StackNavigator = createStackNavigator({
+  //All the screen from the Screen3 will be indexed here
+  Third: {
+    screen: Sasuke,
+    navigationOptions: ({ navigation }) => ({
+      title: 'Sasuke',
+      headerLeft: <NavigationDrawerStructure navigationProps={navigation} />,
+      headerStyle: {
+        backgroundColor: '#7D5ACF',
+      },
+      headerTintColor: '#fff',
+    }),
+  },
+});
+
+const Sakura_StackNavigator = createStackNavigator({
+  //All the screen from the Screen3 will be indexed here
+  Third: {
+    screen: Sakura,
+    navigationOptions: ({ navigation }) => ({
+      title: 'Sakura',
+      headerLeft: <NavigationDrawerStructure navigationProps={navigation} />,
+      headerStyle: {
+        backgroundColor: '#FFBCBC',
+      },
+      headerTintColor: '#fff',
+    }),
+  },
+});
+
+const Kakashi_StackNavigator = createStackNavigator({
+  //All the screen from the Screen3 will be indexed here
+  Third: {
+    screen: Kakashi,
+    navigationOptions: ({ navigation }) => ({
+      title: 'Kakashi',
+      headerLeft: <NavigationDrawerStructure navigationProps={navigation} />,
+      headerStyle: {
+        backgroundColor: '#E5E5E5',
+      },
+      headerTintColor: '#fff',
+    }),
+  },
+});
+const Kiba_StackNavigator = createStackNavigator({
+  //All the screen from the Screen3 will be indexed here
+  Third: {
+    screen: Kiba,
+    navigationOptions: ({ navigation }) => ({
+      title: 'Kiba',
+      headerLeft: <NavigationDrawerStructure navigationProps={navigation} />,
+      headerStyle: {
+        backgroundColor: '#935353',
+      },
+      headerTintColor: '#fff',
+    }),
+  },
+});
+const Shino_StackNavigator = createStackNavigator({
+  //All the screen from the Screen3 will be indexed here
+  Third: {
+    screen: Shino,
+    navigationOptions: ({ navigation }) => ({
+      title: 'Shino',
+      headerLeft: <NavigationDrawerStructure navigationProps={navigation} />,
+      headerStyle: {
+        backgroundColor: '#636363',
+      },
+      headerTintColor: '#fff',
+    }),
+  },
+});
+const Hinata_StackNavigator = createStackNavigator({
+  //All the screen from the Screen3 will be indexed here
+  Third: {
+    screen: Hinata,
+    navigationOptions: ({ navigation }) => ({
+      title: 'Hinata',
+      headerLeft: <NavigationDrawerStructure navigationProps={navigation} />,
+      headerStyle: {
+        backgroundColor: '#7AA7C1',
+      },
+      headerTintColor: '#fff',
+    }),
+  },
+});
+const Kurenai_StackNavigator = createStackNavigator({
+  //All the screen from the Screen3 will be indexed here
+  Third: {
+    screen: Kurenai,
+    navigationOptions: ({ navigation }) => ({
+      title: 'Kurenai',
+      headerLeft: <NavigationDrawerStructure navigationProps={navigation} />,
+      headerStyle: {
+        backgroundColor: '#9C2845',
+      },
+      headerTintColor: '#fff',
+    }),
+  },
+});
+const Shikamaru_StackNavigator = createStackNavigator({
+  //All the screen from the Screen3 will be indexed here
+  Third: {
+    screen: Shikamaru,
+    navigationOptions: ({ navigation }) => ({
+      title: 'Shikamaru',
+      headerLeft: <NavigationDrawerStructure navigationProps={navigation} />,
+      headerStyle: {
+        backgroundColor: '#457627',
+      },
+      headerTintColor: '#fff',
+    }),
+  },
+});
+const Choji_StackNavigator = createStackNavigator({
+  //All the screen from the Screen3 will be indexed here
+  Third: {
+    screen: Choji,
+    navigationOptions: ({ navigation }) => ({
+      title: 'Choji',
+      headerLeft: <NavigationDrawerStructure navigationProps={navigation} />,
+      headerStyle: {
+        backgroundColor: '#B5AE26',
+      },
+      headerTintColor: '#fff',
+    }),
+  },
+});
+const Ino_StackNavigator = createStackNavigator({
+  //All the screen from the Screen3 will be indexed here
+  Third: {
+    screen: Ino,
+    navigationOptions: ({ navigation }) => ({
+      title: 'Ino',
+      headerLeft: <NavigationDrawerStructure navigationProps={navigation} />,
+      headerStyle: {
+        backgroundColor: '#B082BB',
+      },
+      headerTintColor: '#fff',
+    }),
+  },
+});
+const Asuma_StackNavigator = createStackNavigator({
+  //All the screen from the Screen3 will be indexed here
+  Third: {
+    screen: Asuma,
+    navigationOptions: ({ navigation }) => ({
+      title: 'Asuma',
+      headerLeft: <NavigationDrawerStructure navigationProps={navigation} />,
+      headerStyle: {
+        backgroundColor: '#9ABAA4',
+      },
+      headerTintColor: '#fff',
+    }),
+  },
+});
+const Lee_StackNavigator = createStackNavigator({
+  //All the screen from the Screen3 will be indexed here
+  Third: {
+    screen: Lee,
+    navigationOptions: ({ navigation }) => ({
+      title: 'Lee',
+      headerLeft: <NavigationDrawerStructure navigationProps={navigation} />,
+      headerStyle: {
+        backgroundColor: '#55A46E',
+      },
+      headerTintColor: '#fff',
+    }),
+  },
+});
+const Neji_StackNavigator = createStackNavigator({
+  //All the screen from the Screen3 will be indexed here
+  Third: {
+    screen: Neji,
+    navigationOptions: ({ navigation }) => ({
+      title: 'Neji',
+      headerLeft: <NavigationDrawerStructure navigationProps={navigation} />,
+      headerStyle: {
+        backgroundColor: '#9DA8A0',
+      },
+      headerTintColor: '#fff',
+    }),
+  },
+});
+const Tenten_StackNavigator = createStackNavigator({
+  //All the screen from the Screen3 will be indexed here
+  Third: {
+    screen: Tenten,
+    navigationOptions: ({ navigation }) => ({
+      title: 'Tenten',
+      headerLeft: <NavigationDrawerStructure navigationProps={navigation} />,
+      headerStyle: {
+        backgroundColor: '#AD8BAC',
+      },
+      headerTintColor: '#fff',
+    }),
+  },
+});
+const MightGuy_StackNavigator = createStackNavigator({
+  //All the screen from the Screen3 will be indexed here
+  Third: {
+    screen: MightGuy,
+    navigationOptions: ({ navigation }) => ({
+      title: 'Might Guy',
+      headerLeft: <NavigationDrawerStructure navigationProps={navigation} />,
+      headerStyle: {
+        backgroundColor: '#30A44E',
+      },
+      headerTintColor: '#fff',
+    }),
+  },
+});
+const Gaara_StackNavigator = createStackNavigator({
+  //All the screen from the Screen3 will be indexed here
+  Third: {
+    screen: Gaara,
+    navigationOptions: ({ navigation }) => ({
+      title: 'Gaara',
+      headerLeft: <NavigationDrawerStructure navigationProps={navigation} />,
+      headerStyle: {
+        backgroundColor: '#C53C4B',
+      },
+      headerTintColor: '#fff',
+    }),
+  },
+});
+const Kankuro_StackNavigator = createStackNavigator({
+  //All the screen from the Screen3 will be indexed here
+  Third: {
+    screen: Kankuro,
+    navigationOptions: ({ navigation }) => ({
+      title: 'Kankuro',
+      headerLeft: <NavigationDrawerStructure navigationProps={navigation} />,
+      headerStyle: {
+        backgroundColor: '#973CC5',
+      },
+      headerTintColor: '#fff',
+    }),
+  },
+});
+const Temari_StackNavigator = createStackNavigator({
+  //All the screen from the Screen3 will be indexed here
+  Third: {
+    screen: Temari,
+    navigationOptions: ({ navigation }) => ({
+      title: 'Temari',
+      headerLeft: <NavigationDrawerStructure navigationProps={navigation} />,
+      headerStyle: {
+        backgroundColor: '#C53C63',
+      },
+      headerTintColor: '#fff',
+    }),
+  },
+});
+
+
+const DrawerNavigatorExample = createDrawerNavigator({
+  //Drawer Optons and indexing
+  Welcome: {
+    //Title
+    screen: FirstActivity_StackNavigator,
+    navigationOptions: {
+      drawerLabel: '~~~Welcome Page~~~',
+    },
+  },
+  Naruto: {
+    //Title
+    screen: Naruto_StackNavigator,
+    navigationOptions: {
+      drawerLabel: 'Team 7: Naruto',
+    },
+  },
+  Sasuke: {
+    //Title
+    screen: Sasuke_StackNavigator,
+    navigationOptions: {
+      drawerLabel: 'Team 7: Sasuke',
+    },
+  },
+  Sakura: {
+    //Title
+    screen: Sakura_StackNavigator,
+    navigationOptions: {
+      drawerLabel: 'Team 7: Sakura',
+    },
+  },
+  Kakashi: {
+    //Title
+    screen: Kakashi_StackNavigator,
+    navigationOptions: {
+      drawerLabel: 'Team 7: Kakashi',
+    },
+  },
+  Kiba: {
+    //Title
+    screen: Kiba_StackNavigator,
+    navigationOptions: {
+      drawerLabel: 'Team 8: Kiba',
+    },
+  },
+  Shino: {
+    //Title
+    screen: Shino_StackNavigator,
+    navigationOptions: {
+      drawerLabel: 'Team 8: Shino',
+    },
+  },
+  Hinata: {
+    //Title
+    screen: Hinata_StackNavigator,
+    navigationOptions: {
+      drawerLabel: 'Team 8: Hinata',
+    },
+  },
+  Kurenai: {
+    //Title
+    screen: Kurenai_StackNavigator,
+    navigationOptions: {
+      drawerLabel: 'Team 8: Kurenai',
+    },
+  },
+  Shikamaru: {
+    //Title
+    screen: Shikamaru_StackNavigator,
+    navigationOptions: {
+      drawerLabel: 'Team 10: Shikamaru',
+    },
+  },
+  Choji: {
+    //Title
+    screen: Choji_StackNavigator,
+    navigationOptions: {
+      drawerLabel: 'Team 10: Choji',
+    },
+  },
+  Ino: {
+    //Title
+    screen: Ino_StackNavigator,
+    navigationOptions: {
+      drawerLabel: 'Team 10: Ino',
+    },
+  },
+  Asuma: {
+    //Title
+    screen: Asuma_StackNavigator,
+    navigationOptions: {
+      drawerLabel: 'Team 10: Asuma',
+    },
+  },
+  Lee: {
+    //Title
+    screen: Lee_StackNavigator,
+    navigationOptions: {
+      drawerLabel: 'Team Guy: Lee',
+    },
+  },
+  Neji: {
+    //Title
+    screen: Neji_StackNavigator,
+    navigationOptions: {
+      drawerLabel: 'Team Guy: Neji',
+    },
+  },
+  Tenten: {
+    //Title
+    screen: Tenten_StackNavigator,
+    navigationOptions: {
+      drawerLabel: 'Team Guy: Tenten',
+    },
+  },
+  MightGuy: {
+    //Title
+    screen: MightGuy_StackNavigator,
+    navigationOptions: {
+      drawerLabel: 'Team Guy: Might Guy',
+    },
+  },
+  Gaara: {
+    //Title
+    screen: Gaara_StackNavigator,
+    navigationOptions: {
+      drawerLabel: 'Sand Siblings: Gaara',
+    },
+  },
+  Kankuro: {
+    //Title
+    screen: Kankuro_StackNavigator,
+    navigationOptions: {
+      drawerLabel: 'Sand Siblings: Kankuro',
+    },
+  },
+  Temari: {
+    //Title
+    screen: Temari_StackNavigator,
+    navigationOptions: {
+      drawerLabel: 'Sand Siblings: Temari',
+    },
+  },
+});
+ 
+export default createAppContainer(DrawerNavigatorExample);
+</code></pre>
