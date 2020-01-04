@@ -1,5 +1,5 @@
-{ 
-"expo": {
+{
+  "expo": {
     "name": "narutowallpapersplus",
     "slug": "NarutoWallpapersPlus",
     "privacy": "public",
@@ -30,5 +30,5 @@
       "supportsTablet": true
     },
     "description": "Naruto Wallpapers Plus for fans anime Naruto. "
-  } 
+  }
 }
