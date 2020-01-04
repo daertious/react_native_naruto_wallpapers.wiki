@@ -1,8 +1,20 @@
-solving a problem with metro at compilation
-_your_project\node_modules\metro-config\src\defaults\blacklist.js_
-copy and paste this code, in particular "var sharedBlacklist":
 <pre><code>
-@format
+solving a problem with metro at compilation 
+
+your_project\node_modules\metro-config\src\defaults\blacklist.js
+
+copy and paste this code or only "var sharedBlacklist":
+</code></pre>
+<pre><code>
+/**
+ * Copyright (c) Facebook, Inc. and its affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ *
+ * @format
+ */
+"use strict";
 "use strict";
 
 var path = require("path"); // Don't forget to everything listed here to `package.json`
