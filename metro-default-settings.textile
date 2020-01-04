@@ -2,6 +2,7 @@ solving a problem with metro at compilation
 _your_project\node_modules\metro-config\src\defaults\blacklist.js_
 copy and paste this code, in particular "var sharedBlacklist":
 <pre><code>
+@format
 "use strict";
 
 var path = require("path"); // Don't forget to everything listed here to `package.json`
