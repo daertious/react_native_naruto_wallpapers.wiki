@@ -1,7 +1,10 @@
 <pre><code>
-solving a problem with metro at compilation 
+solving a problem with metro at compilation:
+-
+metro bundler process exited with code 1
+-
 
-your_project\node_modules\metro-config\src\defaults\blacklist.js
+..\your_project\node_modules\metro-config\src\defaults\blacklist.js
 
 copy and paste this code or only "var sharedBlacklist":
 </code></pre>
