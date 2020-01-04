@@ -1,0 +1,512 @@
+files: 
+* Welcome
+* Asuma
+* Choji
+* Gaara
+* Hinata
+* Ino
+* Kakashi
+* Kankuro
+* Kiba
+* Kurenai
+* Lee
+* Might Guy
+* Naruto
+* Neji
+* Sakura
+* Sasuke
+* Shikamaru
+* Shino
+* Temari
+* Tenten
+
+***
+
+*Welcome.js*
+
+<pre><code>
+//This is an example code for NavigationDrawer//
+import React, { Component } from 'react';
+//import react in our code.
+import { StyleSheet, View, Text, Image, ScrollView } from 'react-native';
+
+export default class Welcome extends Component {
+  //Screen1 Component
+  render() {
+    return (
+    <ScrollView> 
+        
+        <View style={styles.ViewImageWelcome}>
+        <Image
+            style={styles.ImageWelcome}
+            source={require('../image/naruto-welcome.png')}
+        />
+        </View>
+        <ScrollView style={styles.ContentWelcome}>
+            <Text style={{ fontSize: 15 }}>
+            Naruto Wallpapers Plus for fans anime Naruto. {"\n"}
+            {"\n"}
+            To date:{"\n"}
+            • Team 7: Naruto, Sasuke, Sakura, Kakashi{"\n"}
+            • Team 8: Kiba, Shino, Hinata, Kurenai{"\n"}
+            • Team 10: Shikamaru, Choji, Ino, Asuma{"\n"}
+            • Team Guy: Lee, Neji, Tenten, Might Guy{"\n"}
+            • Sand Siblings: Gaara, Kankuro, Temari{"\n"}
+            {"\n"}
+
+            Naruto Wallpapers Plus designed specifically for anime Naruto fans with some descriptions about characters. {"\n"}
+            {"\n"}
+            I welcome your feedback, write your Ideas to improve this app and if you like this app, please rate it.{"\n"}
+            Thank you!{"\n"}
+            {"\n"}
+            This app is unofficial. The content in this app is not affiliated with, endorsed, sponsored, or specifically approved by any company. {"\n"}
+
+            </Text>
+        </ScrollView>
+    </ScrollView>   
+    );
+  }
+}
+ 
+const styles = StyleSheet.create({
+    ContentWelcome: {
+        paddingTop: 20,
+        paddingBottom: 10,
+        paddingHorizontal: 10,
+        marginBottom: 10,
+        marginTop: 10,
+        marginHorizontal: 10,
+        borderWidth: 2.5,
+        borderColor: '#d6d7da',
+    },
+    ImageWelcome:{
+        width: 340,
+        height: 390,
+        justifyContent: 'center',
+        alignItems: 'center',
+        alignContent: 'center'
+    },
+    ViewImageWelcome:{
+        justifyContent: 'center',
+        alignItems: 'center',
+        alignContent: 'center' 
+    },
+});
+</code></pre>
+
+***
+
+*Asuma.js*
+<pre><code>
+//This is an example code for NavigationDrawer//
+import React, { Component } from 'react';
+//import react in our code.
+import { StyleSheet, View, TouchableHighlight, Text, CameraRoll, Alert  } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
+import * as FileSystem from 'expo-file-system';
+import * as Permissions from 'expo-permissions';
+import Image from 'react-native-image-progress';
+import *  as Progress from 'react-native-progress';
+// import all basic components
+ 
+export default class Asuma extends Component {
+  //Screen2 Component
+
+  saveToCameraRoll = async (uri, credit) => {
+    Alert.alert('Downloading.','Downloading image...');
+    let cameraPermissions = await Permissions.getAsync(Permissions.CAMERA_ROLL);
+    if (cameraPermissions.status !== 'granted') {
+      cameraPermissions = await Permissions.askAsync(Permissions.CAMERA_ROLL);
+    }
+
+    if (cameraPermissions.status === 'granted') {
+      FileSystem.downloadAsync(
+        uri,
+        FileSystem.documentDirectory + '.jpg'
+      )
+        .then(({ uri }) => {
+          CameraRoll.saveToCameraRoll(uri);
+          Alert.alert('Saved.','Saved to gallery.\n\n\nCredit: ' + credit);
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    } else {
+      alert('Requires cameral roll permission');
+    }
+  };
+ 
+  render() {
+    uriAsuma1='https://i.pinimg.com/originals/4e/a5/90/4ea59099802b824a0ce3f02f4929da1d.jpg';
+    uriAsuma2='https://cdn.hipwallpaper.com/i/88/82/9Tq8bG.jpg';
+    uriAsuma3='https://img8.androidappsapk.co/poster/a/3/8/asuma.Sarutobi_1.png';
+    uriAsuma4='https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/644aed99-ef56-4ec2-bf51-28d14a839279/dd73k38-bc28bcf4-1c42-4cad-a5f7-39fba017723c.jpg/v1/fill/w_600,h_1120,q_75,strp/asuma_sarutobi_minimal_by_mattprz_dd73k38-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTEyMCIsInBhdGgiOiJcL2ZcLzY0NGFlZDk5LWVmNTYtNGVjMi1iZjUxLTI4ZDE0YTgzOTI3OVwvZGQ3M2szOC1iYzI4YmNmNC0xYzQyLTRjYWQtYTVmNy0zOWZiYTAxNzcyM2MuanBnIiwid2lkdGgiOiI8PTYwMCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.1EEZzuuG5bmmqau6v7JD2pP-6Z0GmhZvlpNMXRx9IgA';
+    
+    creditAsuma1='?';
+    creditAsuma2='?';
+    creditAsuma3='?';
+    creditAsuma4='?';
+
+    return (
+      <ScrollView style={styles.MainContainer}>
+        <View style={styles.ContentText}>
+            <Text style={{ fontSize: 15 }}> 
+            Asuma Sarutobi (猿飛 アスマ Sarutobi Asuma) is the leader of Team 10 and son of the Third Hokage Hiruzen Sarutobi and uncle of Konohamaru Sarutobi.
+             In battle, Asuma wields trench knives that he can infuse with his wind nature chakra to extend the blades' length and sharpness.
+            </Text>
+        </View>
+        <TouchableHighlight onPress={() => this.saveToCameraRoll(uriAsuma1, creditAsuma1)} style={styles.ImageContainer}>
+            <Image 
+                style={{width: 380, height: 580, marginBottom: 10}}
+                source={{uri: uriAsuma1}}
+                indicator={Progress.Circle}
+                indicatorProps={{
+                  size: 80,
+                  borderWidth: 0,
+                  color: 'gray',
+                  unfilledColor: 'black'
+                }} 
+            />
+        </TouchableHighlight>
+        <TouchableHighlight onPress={() => this.saveToCameraRoll(uriAsuma2, creditAsuma2)} style={styles.ImageContainer}>
+            <Image 
+                style={{width: 380, height: 580, marginBottom: 10}}
+                source={{uri: uriAsuma2}}
+                indicator={Progress.Circle}
+                indicatorProps={{
+                  size: 80,
+                  borderWidth: 0,
+                  color: 'gray',
+                  unfilledColor: 'black'
+                }}  
+            />
+        </TouchableHighlight>
+        <TouchableHighlight onPress={() => this.saveToCameraRoll(uriAsuma3, creditAsuma3)} style={styles.ImageContainer}>
+            <Image 
+                style={{width: 380, height: 580, marginBottom: 10}}
+                source={{uri: uriAsuma3}}
+                indicator={Progress.Circle}
+                indicatorProps={{
+                  size: 80,
+                  borderWidth: 0,
+                  color: 'gray',
+                  unfilledColor: 'black'
+                }}  
+            />
+        </TouchableHighlight>
+        <TouchableHighlight onPress={() => this.saveToCameraRoll(uriAsuma4, creditAsuma4)} style={styles.ImageContainer}>
+            <Image 
+                style={{width: 380, height: 580, marginBottom: 10}}
+                source={{uri: uriAsuma4}}
+                indicator={Progress.Circle}
+                indicatorProps={{
+                  size: 80,
+                  borderWidth: 0,
+                  color: 'gray',
+                  unfilledColor: 'black'
+                }}  
+            />
+        </TouchableHighlight>
+        
+      </ScrollView>
+    );
+  }
+}
+ 
+const styles = StyleSheet.create({
+  MainContainer: {
+    flex: 1,
+    paddingTop: 0,
+  },
+  ContentText: {
+    paddingTop: 20,
+    paddingBottom: 20,
+    paddingHorizontal: 10,
+    marginBottom: 10,
+    marginTop: 10,
+    marginHorizontal: 10,
+    borderWidth: 2.5,
+    borderColor: '#d6d7da',
+  },
+  ImageContainer:{
+    justifyContent: 'center', alignItems: 'center', alignContent: 'center'
+  }
+});
+</code></pre>
+
+
+***
+
+*Sasuke.js*
+<pre><code>
+//This is an example code for NavigationDrawer//
+import React, { Component } from 'react';
+//import react in our code.
+import { StyleSheet, View, TouchableHighlight, Text, CameraRoll, Alert } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
+import * as FileSystem from 'expo-file-system';
+import * as Permissions from 'expo-permissions';
+import Image from 'react-native-image-progress';
+import *  as Progress from 'react-native-progress';
+// import all basic components
+ 
+export default class Sasuke extends Component {
+  //Screen2 Component
+  saveToCameraRoll = async (uri, credit) => {
+    Alert.alert('Downloading.','Downloading image...');
+    let cameraPermissions = await Permissions.getAsync(Permissions.CAMERA_ROLL);
+    if (cameraPermissions.status !== 'granted') {
+      cameraPermissions = await Permissions.askAsync(Permissions.CAMERA_ROLL);
+    }
+
+    if (cameraPermissions.status === 'granted') {
+      FileSystem.downloadAsync(
+        uri,
+        FileSystem.documentDirectory + '.jpg'
+      )
+        .then(({ uri }) => {
+          CameraRoll.saveToCameraRoll(uri);
+          Alert.alert('Saved.','Saved to gallery.\n\n\nCredit: ' + credit);
+        })
+        .catch(error => {
+          console.log(error);
+        });
+    } else {
+      alert('Requires cameral roll permission');
+    }
+  };
+
+render() {
+  uriSasuke1='https://i.pinimg.com/originals/cc/f1/f2/ccf1f255fc98c07e7802ec7339562ffe.jpg';
+  uriSasuke2='https://static.zerochan.net/Uchiha.Sasuke.full.2089206.jpg';
+  uriSasuke3='https://static.zerochan.net/Uchiha.Sasuke.full.1983773.jpg';
+  uriSasuke4='https://i.pinimg.com/originals/2e/4e/3b/2e4e3bb34e2eb1e364fef8fd72dc1b74.png';
+  uriSasuke5='http://images4.fanpop.com/image/photos/19200000/Sasuke-is-the-best-uchiha-sasuke-19263495-760-1051.jpg';
+  uriSasuke6='https://image.winudf.com/v2/image/Y29tLmFuZHJvbW8uZGV2NjYwNjE0LmFwcDcwOTM4NV9zY3JlZW5fMF8xNTEzNDYyOTk5XzAyMA/screen-0.jpg?fakeurl=1&type=.jpg';
+  uriSasuke7='https://i.pinimg.com/originals/af/8a/d1/af8ad10af91e3daf71d84bdaecff352c.jpg';
+  uriSasuke8='https://static.zerochan.net/Uchiha.Sasuke.full.2106481.jpg';
+  uriSasuke9='http://images6.fanpop.com/image/photos/34400000/Sasuke-Uchiwa-uchiha-sasuke-34489347-324-486.png';
+  uriSasuke10='http://theiphonewalls.com/wp-content/uploads/2013/02/Uchiha-Sasuke-Sasuke.jpg';
+  uriSasuke11='https://wallpapercave.com/wp/wp2944599.jpg';
+  uriSasuke12='https://img1.androidappsapk.co/poster/0/d/d/com.Si.Caping.Mesothelioma.Law.Firm.Insurance.Car.Donate.Sasuke.boruto.uchiha.sasuke.sharingan_1.png';
+  uriSasuke13='https://wallpaperaccess.com/full/322461.jpg';
+
+  creditSasuke1='?';
+  creditSasuke2='?';
+  creditSasuke3='?';
+  creditSasuke4='?';
+  creditSasuke5='?';
+  creditSasuke6='?';
+  creditSasuke7='?';
+  creditSasuke8='?';
+  creditSasuke9='?';
+  creditSasuke10='?';
+  creditSasuke11='?';
+  creditSasuke12='?';
+  creditSasuke13='?';
+  return (
+    <ScrollView style={styles.MainContainer}>
+      <View style={styles.ContentText}>
+            <Text style={{ fontSize: 15 }}> 
+            Sasuke Uchiha (うちは サスケ Uchiha Sasuke) is Sasuke's rival.
+             He was designed by Kishimoto as the "cool genius" since he felt this was an integral part of an ideal rivalry.
+             Sasuke's older brother, Itachi Uchiha, killed the rest of their family.
+              Because of this, Sasuke's sole desire is to kill his brother, and he develops a cold and withdrawn personality,
+               seeing people as tools to further his goals, although also gaining the affection of most of the girls he knows, much to his annoyance.  
+            </Text>
+      </View>
+      <TouchableHighlight onPress={() => this.saveToCameraRoll(uriSasuke1, creditSasuke1)} style={styles.ImageContainer}>
+          <Image 
+              style={{width: 380, height: 580, marginBottom: 10}}
+              source={{uri: uriSasuke1}}
+              indicator={Progress.Circle}
+                indicatorProps={{
+                  size: 80,
+                  borderWidth: 0,
+                  color: 'gray',
+                  unfilledColor: 'black'
+                }}
+          />
+      </TouchableHighlight>
+      <TouchableHighlight onPress={() => this.saveToCameraRoll(uriSasuke2, creditSasuke2)} style={styles.ImageContainer}>
+          <Image 
+              style={{width: 380, height: 580, marginBottom: 10}}
+              source={{uri: uriSasuke2}}
+              indicator={Progress.Circle}
+              indicatorProps={{
+                size: 80,
+                borderWidth: 0,
+                color: 'gray',
+                unfilledColor: 'black'
+              }}
+          />
+      </TouchableHighlight>
+      <TouchableHighlight onPress={() => this.saveToCameraRoll(uriSasuke3, creditSasuke3)} style={styles.ImageContainer}>
+          <Image 
+              style={{width: 380, height: 580, marginBottom: 10}}
+              source={{uri: uriSasuke3}}
+              indicator={Progress.Circle}
+                indicatorProps={{
+                  size: 80,
+                  borderWidth: 0,
+                  color: 'gray',
+                  unfilledColor: 'black'
+                }} 
+          />
+      </TouchableHighlight>
+      <TouchableHighlight onPress={() => this.saveToCameraRoll(uriSasuke4, creditSasuke4)} style={styles.ImageContainer}>
+          <Image 
+              style={{width: 380, height: 580, marginBottom: 10}}
+              source={{uri: uriSasuke4}}
+               indicator={Progress.Circle}
+                indicatorProps={{
+                  size: 80,
+                  borderWidth: 0,
+                  color: 'gray',
+                  unfilledColor: 'black'
+                }}
+          />
+      </TouchableHighlight>
+      <TouchableHighlight onPress={() => this.saveToCameraRoll(uriSasuke5, creditSasuke5)} style={styles.ImageContainer}>
+          <Image 
+              style={{width: 380, height: 580, marginBottom: 10}}
+              source={{uri: uriSasuke5}}
+              indicator={Progress.Circle}
+                indicatorProps={{
+                  size: 80,
+                  borderWidth: 0,
+                  color: 'gray',
+                  unfilledColor: 'black'
+                }}
+          />
+      </TouchableHighlight>
+      <TouchableHighlight onPress={() => this.saveToCameraRoll(uriSasuke6, creditSasuke6)} style={styles.ImageContainer}>
+          <Image 
+              style={{width: 380, height: 580, marginBottom: 10}}
+              source={{uri: uriSasuke6}}
+              indicator={Progress.Circle}
+                indicatorProps={{
+                  size: 80,
+                  borderWidth: 0,
+                  color: 'gray',
+                  unfilledColor: 'black'
+                }}
+          />
+      </TouchableHighlight>
+      <TouchableHighlight onPress={() => this.saveToCameraRoll(uriSasuke7, creditSasuke7)} style={styles.ImageContainer}>
+          <Image 
+              style={{width: 380, height: 580, marginBottom: 10}}
+              source={{uri: uriSasuke7}}
+              indicator={Progress.Circle}
+                indicatorProps={{
+                  size: 80,
+                  borderWidth: 0,
+                  color: 'gray',
+                  unfilledColor: 'black'
+                }}
+          />
+      </TouchableHighlight>
+      <TouchableHighlight onPress={() => this.saveToCameraRoll(uriSasuke8, creditSasuke8)} style={styles.ImageContainer}>
+          <Image 
+              style={{width: 380, height: 580, marginBottom: 10}}
+              source={{uri: uriSasuke8}}
+              indicator={Progress.Circle}
+                indicatorProps={{
+                  size: 80,
+                  borderWidth: 0,
+                  color: 'gray',
+                  unfilledColor: 'black'
+                }}
+          />
+      </TouchableHighlight>
+      <TouchableHighlight onPress={() => this.saveToCameraRoll(uriSasuke9, creditSasuke9)} style={styles.ImageContainer}>
+          <Image 
+              style={{width: 380, height: 580, marginBottom: 10}}
+              source={{uri: uriSasuke9}}
+             indicator={Progress.Circle}
+                indicatorProps={{
+                  size: 80,
+                  borderWidth: 0,
+                  color: 'gray',
+                  unfilledColor: 'black'
+                }} 
+          />
+      </TouchableHighlight>
+      <TouchableHighlight onPress={() => this.saveToCameraRoll(uriSasuke10, creditSasuke10)} style={styles.ImageContainer}>
+          <Image 
+              style={{width: 380, height: 580, marginBottom: 10}}
+              source={{uri: uriSasuke10}}
+             indicator={Progress.Circle}
+                indicatorProps={{
+                  size: 80,
+                  borderWidth: 0,
+                  color: 'gray',
+                  unfilledColor: 'black'
+                }}  
+          />
+      </TouchableHighlight>
+      <TouchableHighlight onPress={() => this.saveToCameraRoll(uriSasuke11, creditSasuke11)} style={styles.ImageContainer}>
+          <Image 
+              style={{width: 380, height: 580, marginBottom: 10}}
+              source={{uri: uriSasuke11}}
+             indicator={Progress.Circle}
+                indicatorProps={{
+                  size: 80,
+                  borderWidth: 0,
+                  color: 'gray',
+                  unfilledColor: 'black'
+                }} 
+          />
+      </TouchableHighlight>
+      <TouchableHighlight onPress={() => this.saveToCameraRoll(uriSasuke12, creditSasuke12)} style={styles.ImageContainer}>
+          <Image 
+              style={{width: 380, height: 580, marginBottom: 10}}
+              source={{uri: uriSasuke12}}
+              indicator={Progress.Circle}
+                indicatorProps={{
+                  size: 80,
+                  borderWidth: 0,
+                  color: 'gray',
+                  unfilledColor: 'black'
+                }}
+          />
+      </TouchableHighlight>
+      <TouchableHighlight onPress={() => this.saveToCameraRoll(uriSasuke13, creditSasuke13)} style={styles.ImageContainer}>
+          <Image 
+              style={{width: 380, height: 580, marginBottom: 10}}
+              source={{uri: uriSasuke13}}
+              indicator={Progress.Circle}
+                indicatorProps={{
+                  size: 80,
+                  borderWidth: 0,
+                  color: 'gray',
+                  unfilledColor: 'black'
+                }}
+          />
+      </TouchableHighlight>
+      
+    </ScrollView>
+  );
+}
+}
+ 
+const styles = StyleSheet.create({
+  MainContainer: {
+    flex: 1,
+    paddingTop: 0,
+  },
+  ContentText: {
+    paddingTop: 20,
+    paddingBottom: 20,
+    paddingHorizontal: 10,
+    marginBottom: 10,
+    marginTop: 10,
+    marginHorizontal: 10,
+    borderWidth: 2.5,
+    borderColor: '#d6d7da',
+  },
+  ImageContainer:{
+    justifyContent: 'center', alignItems: 'center', alignContent: 'center'
+  }
+});
+</code></pre>
