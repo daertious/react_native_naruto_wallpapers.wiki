@@ -1,4 +1,4 @@
-## Welcome to the apk_react_naruto_wallpapers wiki!
+## Welcome to the react_native_naruto_wallpapers wiki!
 
 ### In this wiki I will show the code of each element in the project.
 
